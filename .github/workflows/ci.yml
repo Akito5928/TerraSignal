@@ -1,0 +1,17 @@
+# CI only (Rev 3): build, test, static checks. NEVER a JMA collector, monitor, or worker: no schedule triggers, no JMA access.
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build --nologo -warnaserror
+      - run: dotnet run --project tests/TerraSignal.Core.SelfTests --no-build
