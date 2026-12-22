@@ -1,4 +1,5 @@
 # CI only (Rev 3): build, test, static checks. NEVER a JMA collector, monitor, or worker: no schedule triggers, no JMA access.
+# The PostgreSQL service container below is local to the runner and exists only for the integration tests.
 name: ci
 on:
   push:
@@ -15,3 +16,32 @@ jobs:
           dotnet-version: 8.0.x
       - run: dotnet build --nologo -warnaserror
       - run: dotnet run --project tests/TerraSignal.Core.SelfTests --no-build
+
+  postgres-integration:
+    needs: build-test
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      TS_DB: Host=localhost;Port=5432;Username=postgres;Password=postgres;Database=postgres
+      TS_ARCHIVE_DIR: ${{ runner.temp }}/archive
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build --nologo -warnaserror
+      - name: schema migration smoke test (admin subcommand)
+        run: dotnet run --no-build --project src/TerraSignal.Server -- migrate
+      - name: PostgreSQL integration tests
+        run: dotnet run --no-build --project tests/TerraSignal.Postgres.IntegrationTests

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TerraSignal.Core\TerraSignal.Core.csproj" />
+    <ProjectReference Include="..\..\src\TerraSignal.Infrastructure.Postgres\TerraSignal.Infrastructure.Postgres.csproj" />
+  </ItemGroup>
+</Project>

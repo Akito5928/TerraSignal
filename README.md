@@ -1,26 +1,33 @@
-# TerraSignal — implementation, drop 1: Core
+# TerraSignal — implementation, drops 1-2: Core, ingestion, API, PostgreSQL
 
 Implemented from the Rev 3 specification after the owner's explicit start instruction (2026-12-21). **Not production-ready**:
 the Phase 0 evidence gate (L2 audit) and the legal gate are still open, and several spec items are deliberately left
 `Provisional`/`Unresolved` instead of guessed.
 
-## What exists (src/TerraSignal.Core, .NET 8, no external packages)
-| Area | Spec | Status |
+## What exists
+| Area | Where | Verified how |
 |---|---|---|
-| IP-level daily download budget (one counter for all feeds/hosts, cap < 10 GB, durable) | OPERATIONS_SECURITY, LEGAL R8 | done, tested |
-| Safe XML (no DTD/resolver/entities; size, depth, node limits) | XML_PARSER_SPEC | done; limit numbers PROVISIONAL (U-09) |
-| Control/Head parsing (verbatim values, Serial as text, EventID list, time precision) | XML_PARSER_SPEC | done, tested on synthetic messages |
-| Atom feed parsing | XML_PARSER_SPEC | done; real feed structure unverified (U-02) |
-| Catalog routing: byte-exact Title + InfoKind + InfoKindVersion (+ namespace); explicit aliases only; code never a key | XML_CATALOG | done, tested |
-| Series/lifecycle: generic rule, quake-tsunami EventID-list overlap with merge aliases, Status separation, correction/cancel/delay, order-independent recompute | SERIES_AND_LIFECYCLE_SPEC | done; list handling PROVISIONAL (U-10/U-13), release NOT modelled (U-06) |
-| Live/notification gate (訓練/試験/unknown Status, unsupported or not-enabled formats never live) | WEB_UI_SPEC, LEGAL R7 | done, tested |
-| Immutable content-addressed raw archive, observation log, dedup classes | XML_PARSER_SPEC | done, tested |
-| CI (build + self-tests only, no schedule, no JMA access) | OPERATIONS_SECURITY (Rev 3) | done |
+| IP-level daily download budget (one counter, cap < 10 GB, durable) | Core | self-tests |
+| Safe XML, Control/Head parsing (verbatim, Serial as text, EventID list, time precision), Atom parsing | Core | self-tests |
+| Catalog routing (byte-exact Title + InfoKind + InfoKindVersion; explicit aliases only; code never a key) | Core | self-tests |
+| Series/lifecycle (generic and quake-tsunami rules, EventID-list overlap with merge aliases, Status separation, order-independent) | Core | self-tests; behaviour confirmed against the real sample corpus findings |
+| Live/notification safety gate (訓練/試験/unknown Status, unsupported or disabled formats never live) | Core | self-tests |
+| Immutable raw archive, observation log, dedup | Core | self-tests |
+| Ingest pipeline (archive -> parse -> route -> series -> store; never throws on bad input; gzip/DTD/oversize handled; restart rebuild) | Core | self-tests |
+| Feed poller + hosted loop (conditional GET, new-only downloads, retry caps, kill switch, budget stop, adaptive intervals) | Ingest | self-tests against a local fake JMA server |
+| Public API: envelope with attribution and freshness, filters, cursor paging, raw bytes (ETag/immutable, `X-TerraSignal-Unaltered`), problem+json, rate limit, kill switch | Api | self-tests against a real Kestrel server |
+| PostgreSQL schema v1 | db/migrations | applied and exercised on a real PostgreSQL 16 (the exact SQL issued by the stores was run) |
+| PostgreSQL stores, migrator, catalog import/load, kill switch | Infrastructure.Postgres | **compiled against a stub only; first real run is CI (`postgres-integration`)** |
+| Server and Worker executables, admin subcommands | Server, Worker | type-checked against the same stub; first real run is CI |
 
 ## Not built yet (and why)
-- PostgreSQL/PostGIS schema + persistence, acquisition worker (HTTP polling loop), ASP.NET Core API, Next.js UI, notifications, GIS import:
-  need packages not available in the authoring sandbox (NuGet unreachable), so the first real build of those happens on CI.
-- Product-specific payload parsers and typed tables: need the real sample XML corpus; spec says do not invent a universal body schema.
-- Release (解除) mapping, expiry, warning-level fields: spec items U-06/U-07/U-08, blocked on explanatory documents.
+- Web UI (Next.js), notifications, GIS import/map tiles: next drop.
+- Product-specific payload parsers and typed tables: need the real sample XML bodies (Phase 0 corpus); the spec forbids inventing a universal body schema.
+- S3-compatible raw archive: hosting is undecided (D-O2); the file-system archive implements the same interface.
+- Release (解除), expiry, warning-level fields: spec items U-06/U-07/U-08, blocked on explanatory documents.
+- OpenAPI document generation (needs a NuGet package; version choice U-12).
 
-Run: `dotnet build -warnaserror && dotnet run --project tests/TerraSignal.Core.SelfTests`
+## Unverified assumptions the first live run will test
+Atom entry links point at the XML file; XML files are served plain or gzip; conditional requests are honoured. The Phase 0 live probe (`audit.cmd probe`) should be run first; until then nothing is assumed beyond what the poller tolerates safely (unknown shapes are skipped, never guessed).
+
+See docs/RUNBOOK.md for configuration and first start. Run the tests: `dotnet build -warnaserror && dotnet run --project tests/TerraSignal.Core.SelfTests`
