@@ -43,7 +43,7 @@ public sealed class PostgresDocumentStore(NpgsqlDataSource ds) : IDocumentStore
 {
     private static readonly JsonSerializerOptions J = new() { PropertyNameCaseInsensitive = true };
     private const string Cols = @"sha256, doc.parse_status, doc.route_outcome, doc.format_id, doc.header, doc.series_id, doc.series_confidence, doc.series_state, doc.ingest_flags,
-        doc.live_eligible, doc.may_notify, doc.parse_error, doc.first_seen_utc, doc.arrival_seq, d.byte_length, d.first_url, d.first_feed";
+        doc.live_eligible, doc.may_notify, doc.parse_error, doc.first_seen_utc, doc.arrival_seq, d.byte_length, d.first_url, d.first_feed, doc.payload, doc.payload_diagnostics";
     private const string From = "documents doc JOIN raw_documents d USING (sha256)";
 
     private static DocumentRecord Read(NpgsqlDataReader r)
@@ -53,7 +53,8 @@ public sealed class PostgresDocumentStore(NpgsqlDataSource ds) : IDocumentStore
         return new DocumentRecord(r.GetString(0).Trim(), r.GetInt64(14), r.GetFieldValue<DateTimeOffset>(12), r.GetString(15), r.GetString(16),
             Enum.Parse<ParseStatus>(r.GetString(1)), Enm<RoutingOutcome>(2), r.IsDBNull(3) ? null : r.GetString(3), header,
             r.IsDBNull(5) ? null : r.GetString(5), Enm<RuleConfidence>(6), Enm<SeriesState>(7), (IngestFlags)r.GetInt32(8),
-            r.GetBoolean(9), r.GetBoolean(10), r.IsDBNull(11) ? null : r.GetString(11), r.GetInt64(13));
+            r.GetBoolean(9), r.GetBoolean(10), r.IsDBNull(11) ? null : r.GetString(11), r.GetInt64(13),
+            r.IsDBNull(17) ? null : r.GetString(17), r.GetFieldValue<string[]>(18));
     }
 
     public DocumentRecord? Get(string sha256)
@@ -75,8 +76,8 @@ public sealed class PostgresDocumentStore(NpgsqlDataSource ds) : IDocumentStore
         }
         using (var ins = new NpgsqlCommand(@"INSERT INTO documents (sha256, parse_status, route_outcome, format_id, control_status, control_title, info_kind, info_kind_version,
                 info_type_source, serial_text, event_ids, editorial_office, control_datetime_raw, control_datetime_utc, report_datetime_raw, report_datetime_utc, header,
-                series_id, series_confidence, series_state, ingest_flags, live_eligible, may_notify, parse_error, first_seen_utc)
-              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25) ON CONFLICT (sha256) DO NOTHING", conn, tx))
+                series_id, series_confidence, series_state, ingest_flags, live_eligible, may_notify, parse_error, first_seen_utc, payload, payload_diagnostics)
+              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27) ON CONFLICT (sha256) DO NOTHING", conn, tx))
         {
             object N(object? v) => v ?? DBNull.Value;
             ins.Parameters.AddWithValue(rec.Sha256); ins.Parameters.AddWithValue(rec.ParseStatus.ToString());
@@ -91,6 +92,8 @@ public sealed class PostgresDocumentStore(NpgsqlDataSource ds) : IDocumentStore
             ins.Parameters.AddWithValue(N(rec.SeriesId)); ins.Parameters.AddWithValue(N(rec.SeriesConfidence?.ToString())); ins.Parameters.AddWithValue(N(rec.SeriesState?.ToString()));
             ins.Parameters.AddWithValue((int)rec.Flags); ins.Parameters.AddWithValue(rec.LiveEligible); ins.Parameters.AddWithValue(rec.MayNotify);
             ins.Parameters.AddWithValue(N(rec.ParseError)); ins.Parameters.AddWithValue(rec.FirstSeenUtc.ToUniversalTime());
+            ins.Parameters.Add(new NpgsqlParameter { NpgsqlDbType = NpgsqlDbType.Jsonb, Value = rec.PayloadJson is null ? DBNull.Value : rec.PayloadJson });
+            ins.Parameters.AddWithValue((rec.PayloadDiagnostics ?? []).ToArray());
             ins.ExecuteNonQuery();
         }
         tx.Commit();
@@ -228,12 +231,12 @@ public static class PostgresCatalog
     public static ProductCatalog Load(NpgsqlDataSource ds)
     {
         var cat = new ProductCatalog();
-        using (var c = ds.CreateCommand("SELECT id, title, info_kind, info_kind_version, body_namespace, data_type_code, series_rule_id, lifecycle, enabled FROM product_formats ORDER BY id"))
+        using (var c = ds.CreateCommand("SELECT id, title, info_kind, info_kind_version, body_namespace, data_type_code, series_rule_id, lifecycle, enabled, body_parser_id FROM product_formats ORDER BY id"))
         using (var r = c.ExecuteReader())
             while (r.Read())
             {
                 cat.Add(new ProductFormat(r.GetString(0), r.GetString(1), r.GetString(2), r.GetString(3), r.IsDBNull(4) ? null : r.GetString(4),
-                    r.IsDBNull(5) ? null : r.GetString(5), r.GetString(6), Enum.Parse<ProductLifecycle>(r.GetString(7))));
+                    r.IsDBNull(5) ? null : r.GetString(5), r.GetString(6), Enum.Parse<ProductLifecycle>(r.GetString(7)), null, r.IsDBNull(9) ? null : r.GetString(9)));
                 if (r.GetBoolean(8)) cat.Enable(r.GetString(0));
             }
         using (var c = ds.CreateCommand("SELECT variant_title, canonical_title FROM product_format_aliases"))
@@ -248,11 +251,11 @@ public static class PostgresCatalog
         int n = 0;
         foreach (var f in cat.Formats)
         {
-            using var c = ds.CreateCommand(@"INSERT INTO product_formats (id, title, info_kind, info_kind_version, body_namespace, data_type_code, series_rule_id, lifecycle, enabled)
-                VALUES ($1,$2,$3,$4,$5,$6,$7,$8,false) ON CONFLICT DO NOTHING");
+            using var c = ds.CreateCommand(@"INSERT INTO product_formats (id, title, info_kind, info_kind_version, body_namespace, data_type_code, series_rule_id, lifecycle, enabled, body_parser_id)
+                VALUES ($1,$2,$3,$4,$5,$6,$7,$8,false,$9) ON CONFLICT DO NOTHING");
             c.Parameters.AddWithValue(f.Id); c.Parameters.AddWithValue(f.Title); c.Parameters.AddWithValue(f.InfoKind); c.Parameters.AddWithValue(f.InfoKindVersion);
             c.Parameters.AddWithValue((object?)f.BodyNamespace ?? DBNull.Value); c.Parameters.AddWithValue((object?)f.DataTypeCode ?? DBNull.Value);
-            c.Parameters.AddWithValue(f.SeriesRuleId); c.Parameters.AddWithValue(f.Lifecycle.ToString()); n += c.ExecuteNonQuery();
+            c.Parameters.AddWithValue(f.SeriesRuleId); c.Parameters.AddWithValue(f.Lifecycle.ToString()); c.Parameters.AddWithValue((object?)f.BodyParserId ?? DBNull.Value); n += c.ExecuteNonQuery();
         }
         return n;
     }

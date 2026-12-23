@@ -39,7 +39,8 @@ public sealed class SeriesEngine
     private readonly Dictionary<string, IngestOutcome> _done = new();
     private int _arrival, _next;
 
-    public const string RuleGeneric = "generic", RuleGenericProvisional = "generic-provisional", RuleQuakeTsunami = "quake-tsunami";
+    public const string RuleGeneric = "generic", RuleGenericProvisional = "generic-provisional", RuleQuakeTsunami = "quake-tsunami",
+        RuleGenericReportTime = "generic-reporttime";
 
     public static InfoTypeNormalized Normalize(string infoType) => infoType switch
     {
@@ -61,16 +62,18 @@ public sealed class SeriesEngine
         var type = Normalize(h.InfoType);
         if (type == InfoTypeNormalized.Unknown) flags |= IngestFlags.UnknownInfoType;
         if (h.EventIds.Count > 1) flags |= IngestFlags.EventIdListMultiple;
-        if (h.ControlDateTime?.Utc is null) flags |= IngestFlags.MissingControlDateTime;
-
         var rule = format?.SeriesRuleId ?? RuleGenericProvisional;
+        // Order by Head/ReportDateTime where the product documentation defines the "previous message" that way (R06 warnings), else Control/DateTime.
+        var orderTime = rule == RuleGenericReportTime ? (h.ReportDateTime ?? h.ControlDateTime) : h.ControlDateTime;
+        if (orderTime?.Utc is null) flags |= IngestFlags.MissingControlDateTime;
         string seriesId; RuleConfidence conf;
         switch (rule)
         {
-            case RuleGeneric: case RuleGenericProvisional:
+            case RuleGeneric: case RuleGenericProvisional: case RuleGenericReportTime:
             {
-                conf = rule == RuleGeneric ? RuleConfidence.Documented : RuleConfidence.Provisional;
-                var key = $"{h.ControlTitle}|{h.EditorialOffice}|{h.Status}|{string.Join(' ', h.EventIds)}";
+                conf = rule == RuleGenericProvisional ? RuleConfidence.Provisional : RuleConfidence.Documented;
+                // R06 warnings: previous message = same Title + Status + EditorialOffice (EventID is not part of the key)
+                var key = rule == RuleGenericReportTime ? $"{h.ControlTitle}|{h.EditorialOffice}|{h.Status}" : $"{h.ControlTitle}|{h.EditorialOffice}|{h.Status}|{string.Join(' ', h.EventIds)}";
                 if (!_generic.TryGetValue(key, out seriesId!)) _generic[key] = seriesId = NewSeries();
                 break;
             }
@@ -87,7 +90,7 @@ public sealed class SeriesEngine
                 break;
         }
         var s = _series[Canonical(seriesId)];
-        s.Entries.Add(new Entry(documentId, h.ControlDateTime?.Utc, h.ControlDateTime?.Raw ?? "", type, ++_arrival));
+        s.Entries.Add(new Entry(documentId, orderTime?.Utc, orderTime?.Raw ?? "", type, ++_arrival));
         var (state, link, linked, ordFlags, ordNotes) = Recompute(s, documentId);
         flags |= ordFlags; notes.AddRange(ordNotes);
         var outcome = new IngestOutcome(s.Id, conf, type, state, linked, link, flags, notes);

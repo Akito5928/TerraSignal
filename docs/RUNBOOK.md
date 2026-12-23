@@ -18,8 +18,9 @@ Two processes share one PostgreSQL database and one raw-archive directory.
 
 ## First start
 1. `Server migrate` creates the schema (idempotent).
-2. `Server import-catalog <catalog.json>` loads the catalog produced by the Phase 0 audit (`workspace/runs/<run>/catalog.json`). Every format is inserted **disabled**.
-3. `Server enable-format <id>` for each format you want shown as live. Formats that are not enabled are still archived and parsed, but never live and never notified.
+2. `Server seed-known-formats` inserts the seven verified 気象警報・注意報（Ｒ０６）formats with their body parser and series rule (disabled).
+   `Server import-catalog <catalog.json>` loads the catalog produced by the Phase 0 audit (`workspace/runs/<run>/catalog.json`). Every format is inserted **disabled**.
+3. `Server enable-format warning-r06-1` … `warning-r06-7` (and any other id) for each format you want shown as live. Formats that are not enabled are still archived and parsed, but never live and never notified.
 4. Start the Server (API) and the Worker. Restart both after changing enabled formats.
 
 ## Safety controls

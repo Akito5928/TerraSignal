@@ -107,5 +107,17 @@ Test("catalog import never overwrites or enables; load restores aliases", () =>
     True(!loaded.IsEnabled(f.Id), "imported format must start disabled"); Eq(f.BodyNamespace, "urn:x");
 });
 
+Test("payload jsonb and diagnostics roundtrip; catalog keeps body parser id and series rule", () =>
+{
+    var sha = FileSystemRawArchive.Hash(Encoding.UTF8.GetBytes("payload-" + run)); var seen = DateTimeOffset.UtcNow;
+    var rec = new DocumentRecord(sha, 7, seen, "http://t/p", "regular", ParseStatus.Success, RoutingOutcome.Matched, "x", null, null, null, null, IngestFlags.None, false, false, null, 0,
+        "{\"groups\":[{\"type\":\"気象警報・注意報（府県予報区等）\",\"items\":[]}]}", new[] { "d1", "d2" });
+    pg.Save(rec); var back = pg.Get(sha)!;
+    True(back.PayloadJson!.Contains("気象警報・注意報（府県予報区等）"), "payload lost"); Eq(string.Join("|", back.PayloadDiagnostics!), "d1|d2");
+    var seed = new ProductCatalog(); foreach (var f in TerraSignal.Core.Bodies.WarningR06.KnownFormats()) seed.Add(f);
+    PostgresCatalog.Import(ds, seed); var loaded = PostgresCatalog.Load(ds).Formats.First(f => f.Id == "warning-r06-1");
+    Eq(loaded.BodyParserId, "warning-r06"); Eq(loaded.SeriesRuleId, SeriesEngine.RuleGenericReportTime);
+});
+
 Console.WriteLine($"\n{passed} passed, {failed} failed");
 return failed == 0 ? 0 : 1;

@@ -1,0 +1,1 @@
+Official JMA sample messages (SampleXml 2025-12-17, 気象警報・注意報（Ｒ０６）) used as test fixtures. Source: https://xml.kishou.go.jp/tec_material.html (JMA technical materials; usage per JMA site terms). Unmodified.

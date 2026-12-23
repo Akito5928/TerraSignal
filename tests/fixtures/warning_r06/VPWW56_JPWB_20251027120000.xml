@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/">
+<Control>
+<Title>気象警報・注意報（Ｒ０６）（土砂）</Title>
+<DateTime>2025-10-27T03:00:38Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>宮古島地方気象台</EditorialOffice>
+<PublishingOffice>宮古島地方気象台</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>宮古島地方土砂災害警報・注意報</Title>
+<ReportDateTime>2025-10-27T12:00:00+09:00</ReportDateTime>
+<TargetDateTime>2025-10-27T12:00:00+09:00</TargetDateTime>
+<EventID/>
+<InfoType>発表</InfoType>
+<Serial/>
+<InfoKind>気象警報・注意報</InfoKind>
+<InfoKindVersion>1.5_0</InfoKindVersion>
+<Headline>
+<Text>宮古島地方では、土砂災害に厳重に警戒してください。</Text>
+<Information type="気象警報・注意報（府県予報区等）">
+<Item>
+<Kind>
+<Name>レベル４土砂災害危険警報</Name>
+<Code>49</Code>
+</Kind>
+<Areas codeType="気象情報／府県予報区・細分区域等">
+<Area>
+<Name>宮古島地方</Name>
+<Code>473000</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+<Information type="気象警報・注意報（一次細分区域等）">
+<Item>
+<Kind>
+<Name>レベル４土砂災害危険警報</Name>
+<Code>49</Code>
+</Kind>
+<Areas codeType="気象情報／府県予報区・細分区域等">
+<Area>
+<Name>宮古島地方</Name>
+<Code>473000</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+<Information type="気象警報・注意報（市町村等をまとめた地域等）">
+<Item>
+<Kind>
+<Name>レベル４土砂災害危険警報</Name>
+<Code>49</Code>
+</Kind>
+<Areas codeType="気象情報／府県予報区・細分区域等">
+<Area>
+<Name>宮古島</Name>
+<Code>473001</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+<Information type="気象警報・注意報（市町村等）">
+<Item>
+<Kind>
+<Name>レベル４土砂災害危険警報</Name>
+<Code>49</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>宮古島市</Name>
+<Code>4721400</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/meteorology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+<Warning type="気象警報・注意報（府県予報区等）">
+<Item>
+<Kind>
+<Name>レベル４土砂災害危険警報</Name>
+<Code>49</Code>
+<Status>発表</Status>
+</Kind>
+<Area>
+<Name>宮古島地方</Name>
+<Code>473000</Code>
+</Area>
+<ChangeStatus>警報・注意報種別に変化有</ChangeStatus>
+<FullStatus>一部</FullStatus>
+<EditingMark>0</EditingMark>
+</Item>
+</Warning>
+<Warning type="気象警報・注意報（一次細分区域等）">
+<Item>
+<Kind>
+<Name>レベル４土砂災害危険警報</Name>
+<Code>49</Code>
+<Status>発表</Status>
+</Kind>
+<Area>
+<Name>宮古島地方</Name>
+<Code>473000</Code>
+</Area>
+<ChangeStatus>警報・注意報種別に変化有</ChangeStatus>
+<FullStatus>一部</FullStatus>
+<EditingMark>0</EditingMark>
+</Item>
+</Warning>
+<Warning type="気象警報・注意報（市町村等をまとめた地域等）">
+<Item>
+<Kind>
+<Name>レベル４土砂災害危険警報</Name>
+<Code>49</Code>
+<Status>発表</Status>
+</Kind>
+<Area>
+<Name>宮古島</Name>
+<Code>473001</Code>
+</Area>
+<ChangeStatus>警報・注意報種別に変化有</ChangeStatus>
+<FullStatus>全域</FullStatus>
+<EditingMark>1</EditingMark>
+</Item>
+<Item>
+<Kind>
+<Status>発表警報・注意報はなし</Status>
+</Kind>
+<Area>
+<Name>多良間島</Name>
+<Code>473002</Code>
+</Area>
+</Item>
+</Warning>
+<Warning type="気象警報・注意報（市町村等）">
+<Item>
+<Kind>
+<Name>レベル４土砂災害危険警報</Name>
+<Code>49</Code>
+<Status>発表</Status>
+<Property>
+<Type>土砂災害危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="土砂災害危険度">
+<Name>警戒レベル４相当</Name>
+<Code>41</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+<CriteriaPeriod>
+<Base>
+<Sentence>２７日１３時から１８時まで、警戒レベル４相当</Sentence>
+<CriteriaClass>
+<Name>警戒レベル４相当</Name>
+<Code>41</Code>
+</CriteriaClass>
+<Time>2025-10-27T13:00:00+09:00</Time>
+<Duration>PT5H</Duration>
+</Base>
+</CriteriaPeriod>
+</Property>
+</Kind>
+<Area>
+<Name>宮古島市</Name>
+<Code>4721400</Code>
+</Area>
+<ChangeStatus>警報・注意報種別に変化有</ChangeStatus>
+</Item>
+<Item>
+<Kind>
+<Status>発表警報・注意報はなし</Status>
+</Kind>
+<Area>
+<Name>多良間村</Name>
+<Code>4737500</Code>
+</Area>
+</Item>
+</Warning>
+<Comment>
+<Text type="レベル４土砂災害危険警報の補足情報">レベル４土砂災害危険警報が発表されている地域では、崖の近くなど土砂災害の発生しやすい地区にお住まいの方は、早めの避難を心がけるとともに、市から発表される避難指示などの情報に注意してください。</Text>
+</Comment>
+<OfficeInfo>
+<Office type="補足情報担当">
+<Name>沖縄県海岸防災課</Name>
+</Office>
+<Office type="気象関係">
+<Name>宮古島地方気象台</Name>
+</Office>
+</OfficeInfo>
+</Body>
+</Report>

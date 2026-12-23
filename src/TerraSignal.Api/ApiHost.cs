@@ -121,7 +121,7 @@ public static class ApiHost
         {
             if (!IsSha(sha256)) return Problem(ctx, 400, "Bad Request", "sha256 must be 64 hex characters");
             var r = d.Documents.Get(sha256.ToLowerInvariant());
-            return r is null ? Problem(ctx, 404, "Not Found", "no such document") : Results.Json(Envelope(ctx, opt, d, clock(), Dto(r), null), Json);
+            return r is null ? Problem(ctx, 404, "Not Found", "no such document") : Results.Json(Envelope(ctx, opt, d, clock(), DetailDto(r), null), Json);
         });
 
         api.MapGet("/documents/{sha256}/raw", (HttpContext ctx, string sha256) =>
@@ -194,6 +194,16 @@ public static class ApiHost
 
     private static object? Time(SourceTime? t) => t is null ? null : new { raw = t.Raw, utc = t.Utc, precision = t.Precision };
 
+    private static object DetailDto(DocumentRecord r)
+    {
+        var dict = System.Text.Json.JsonSerializer.SerializeToElement(Dto(r), Json);
+        var o = new Dictionary<string, object?>();
+        foreach (var p in dict.EnumerateObject()) o[p.Name] = p.Value;
+        o["payload"] = r.PayloadJson is null ? null : System.Text.Json.JsonDocument.Parse(r.PayloadJson).RootElement.Clone();
+        o["payload_diagnostics"] = r.PayloadDiagnostics ?? [];
+        return o;
+    }
+
     private static object Dto(DocumentRecord r)
     {
         var h = r.Header;
@@ -210,7 +220,7 @@ public static class ApiHost
                 target_dt_dubious = h.TargetDtDubious, target_duration = h.TargetDuration, valid_datetime = Time(h.ValidDateTime),
             },
             series = r.SeriesId is null ? null : new { id = r.SeriesId, confidence = r.SeriesConfidence, state = r.SeriesState, derived = true },
-            live = new { eligible = r.LiveEligible, may_notify = r.MayNotify },
+            live = new { eligible = r.LiveEligible, may_notify = r.MayNotify }, has_payload = r.PayloadJson is not null,
             flags = r.Flags.ToString().Split(", ", StringSplitOptions.RemoveEmptyEntries).Where(f => f != "None").ToArray(),
         };
     }

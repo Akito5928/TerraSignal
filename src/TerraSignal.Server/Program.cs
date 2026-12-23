@@ -1,13 +1,14 @@
 using Npgsql;
 using TerraSignal.Api;
 using TerraSignal.Core.Archive;
+using TerraSignal.Core.Bodies;
 using TerraSignal.Core.Budget;
 using TerraSignal.Core.Catalog;
 using TerraSignal.Core.Config;
 using TerraSignal.Infrastructure.Postgres;
 
 // Composition root for the public API plus admin subcommands (run with no subcommand to serve):
-//   migrate | import-catalog <catalog.json> | enable-format <id> | kill <name> on|off [reason]
+//   migrate | import-catalog <catalog.json> | seed-known-formats | enable-format <id> | kill <name> on|off [reason]
 RuntimeConfig cfg;
 try { cfg = RuntimeConfig.FromEnvironment(Environment.GetEnvironmentVariable, requireContact: false); }
 catch (ConfigException e) { foreach (var p in e.Problems) Console.Error.WriteLine("config: " + p); return 2; }
@@ -21,6 +22,11 @@ switch (cmd)
         Console.WriteLine("schema up to date"); return 0;
     case "import-catalog" when args.Length == 2:
         Console.WriteLine($"{PostgresCatalog.Import(ds, ProductCatalog.FromAuditJson(File.ReadAllText(args[1])))} formats inserted (all disabled until enabled explicitly)"); return 0;
+    case "seed-known-formats":
+    {
+        var seed = new ProductCatalog(); foreach (var f in WarningR06.KnownFormats()) seed.Add(f);
+        Console.WriteLine($"{PostgresCatalog.Import(ds, seed)} verified formats inserted (disabled until enabled explicitly)"); return 0;
+    }
     case "enable-format" when args.Length == 2:
     {
         using var c = ds.CreateCommand("UPDATE product_formats SET enabled = true WHERE id = $1"); c.Parameters.AddWithValue(args[1]);
@@ -39,5 +45,5 @@ switch (cmd)
         return 0;
     }
     default:
-        Console.Error.WriteLine("usage: Server [serve] | migrate | import-catalog <catalog.json> | enable-format <id> | kill <name> on|off [reason]"); return 2;
+        Console.Error.WriteLine("usage: Server [serve] | migrate | import-catalog <catalog.json> | seed-known-formats | enable-format <id> | kill <name> on|off [reason]"); return 2;
 }

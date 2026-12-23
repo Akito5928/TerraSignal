@@ -193,5 +193,7 @@ Test("dedup: url seen / same bytes other url / new", () =>
 
 Drop2Tests.Run(Test, (c, m) => True(c, m), (t, st, e, se, it, k, v, d, o) => Msg(t, st, e, se, it, k, v, d, o));
 
+R06Tests.Run(Test, (c, m) => True(c, m));
+
 Console.WriteLine($"\n{passed} passed, {failed} failed");
 return failed == 0 ? 0 : 1;

@@ -5,7 +5,7 @@ using TerraSignal.Core.Series;
 
 namespace TerraSignal.Core.Pipeline;
 
-public enum ParseStatus { Success, ParseFailed, ResourceLimitExceeded }
+public enum ParseStatus { Success, ParseFailed, ResourceLimitExceeded, BodyParseFailed }
 
 /// <summary>One downloaded response, exactly as received (bytes may be gzip; they are archived untouched).</summary>
 public sealed record IncomingDocument(string Url, string Feed, string EntryId, DateTimeOffset RetrievedAtUtc, int HttpStatus,
@@ -16,7 +16,8 @@ public sealed record DocumentRecord(
     string Sha256, long ByteLength, DateTimeOffset FirstSeenUtc, string FirstUrl, string FirstFeed,
     ParseStatus ParseStatus, RoutingOutcome? RouteOutcome, string? FormatId, JmaHeader? Header,
     string? SeriesId, RuleConfidence? SeriesConfidence, SeriesState? SeriesState, IngestFlags Flags,
-    bool LiveEligible, bool MayNotify, string? ParseError, long ArrivalSeq = 0)
+    bool LiveEligible, bool MayNotify, string? ParseError, long ArrivalSeq = 0,
+    string? PayloadJson = null, IReadOnlyList<string>? PayloadDiagnostics = null)
 {
     /// <summary>Normal-status messages only; everything else (訓練, 試験, unknown, unparsed) is hidden from default results.</summary>
     public bool IsNormalStatus => Header?.Status == "通常";

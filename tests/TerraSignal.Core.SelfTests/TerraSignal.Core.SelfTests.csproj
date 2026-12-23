@@ -12,4 +12,7 @@
     <ProjectReference Include="..\..\src\TerraSignal.Ingest\TerraSignal.Ingest.csproj" />
     <ProjectReference Include="..\..\src\TerraSignal.Api\TerraSignal.Api.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\fixtures\**\*" LinkBase="fixtures" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

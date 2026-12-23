@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Xml;
 using TerraSignal.Core.Archive;
+using TerraSignal.Core.Bodies;
 using TerraSignal.Core.Catalog;
 using TerraSignal.Core.Jma;
 using TerraSignal.Core.Safety;
@@ -17,11 +18,12 @@ public sealed record PipelineResult(DocumentRecord Record, DedupClass Dedup, boo
 /// Single writer: calls are serialized.
 /// </summary>
 public sealed class IngestPipeline(IRawArchive archive, ObservationLog? log, IDocumentStore store, ProductCatalog catalog,
-    SeriesEngine series, XmlLimits? limits = null)
+    SeriesEngine series, XmlLimits? limits = null, BodyParserRegistry? bodies = null)
 {
     private readonly object _gate = new();
     private readonly XmlLimits _limits = limits ?? XmlLimits.ProvisionalDefaults;
     private readonly DedupIndex _dedup = new();
+    private readonly BodyParserRegistry _bodies = bodies ?? BodyParserRegistry.Default();
 
     /// <summary>Rebuild in-memory series state from stored documents (restart safety; deterministic replay).</summary>
     public int Rebuild()
@@ -68,9 +70,16 @@ public sealed class IngestPipeline(IRawArchive archive, ObservationLog? log, IDo
             var h = hr.Header;
             var route = catalog.Resolve(h);
             var outcome = series.Ingest(sha, h, route.Format);
-            var elig = LiveEligibility.Evaluate(h, route, parseComplete: true, outcome.Confidence);
-            return new(sha, d.Bytes.LongLength, d.RetrievedAtUtc, d.Url, d.Feed, ParseStatus.Success, route.Outcome, route.Format?.Id, h,
-                outcome.SeriesId, outcome.Confidence, outcome.State, outcome.Flags, elig.ShowLive, elig.MayNotify, null);
+            string? payload = null; IReadOnlyList<string>? pdiag = null; var status = ParseStatus.Success; string? perr = null;
+            if (route.Format?.BodyParserId is { } pid && _bodies.Has(pid))
+            {
+                try { var br = _bodies.Parse(pid, parsed); payload = br.PayloadJson; pdiag = br.Diagnostics; }
+                catch (Exception e) when (e is FormatException or InvalidOperationException or NullReferenceException or ArgumentException)
+                { status = ParseStatus.BodyParseFailed; perr = "body: " + e.Message; }
+            }
+            var elig = LiveEligibility.Evaluate(h, route, parseComplete: status == ParseStatus.Success, outcome.Confidence);
+            return new(sha, d.Bytes.LongLength, d.RetrievedAtUtc, d.Url, d.Feed, status, route.Outcome, route.Format?.Id, h,
+                outcome.SeriesId, outcome.Confidence, outcome.State, outcome.Flags, elig.ShowLive, elig.MayNotify, perr, 0, payload, pdiag);
         }
         catch (XmlLimitException e) { return Fail(ParseStatus.ResourceLimitExceeded, e.Message); }
         catch (InvalidDataException e) { return Fail(ParseStatus.ParseFailed, "gzip: " + e.Message); }

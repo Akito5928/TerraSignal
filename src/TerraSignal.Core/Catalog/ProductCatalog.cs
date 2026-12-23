@@ -12,7 +12,7 @@ public enum ProductLifecycle { Unclassified, Planned, Active, Transitional, Depr
 public sealed record ProductFormat(
     string Id, string Title, string InfoKind, string InfoKindVersion, string? BodyNamespace = null,
     string? DataTypeCode = null, string SeriesRuleId = "generic-provisional",
-    ProductLifecycle Lifecycle = ProductLifecycle.Unclassified, IReadOnlySet<string>? AllowedInfoTypes = null);
+    ProductLifecycle Lifecycle = ProductLifecycle.Unclassified, IReadOnlySet<string>? AllowedInfoTypes = null, string? BodyParserId = null);
 
 public enum RoutingOutcome { Matched, UnsupportedProduct, AwaitingCatalogMapping, FormatNotEnabled, Ambiguous }
 public sealed record RouteResult(RoutingOutcome Outcome, ProductFormat? Format, string Reason);
