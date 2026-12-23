@@ -34,7 +34,7 @@ jobs:
           --health-retries 12
     env:
       TS_DB: Host=localhost;Port=5432;Username=postgres;Password=postgres;Database=postgres
-      TS_ARCHIVE_DIR: ${{ runner.temp }}/archive
+      TS_ARCHIVE_DIR: /tmp/ts-archive
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
