@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/">
+<Control>
+<Title>早期注意情報（明後日まで）</Title>
+<DateTime>2025-10-28T07:32:33Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>青森地方気象台</EditorialOffice>
+<PublishingOffice>青森地方気象台</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>青森県早期注意情報（明後日まで）</Title>
+<ReportDateTime>2025-10-28T17:00:00+09:00</ReportDateTime>
+<TargetDateTime>2025-10-28T18:00:00+09:00</TargetDateTime>
+<TargetDuration>P2DT6H</TargetDuration>
+<EventID/>
+<InfoType>発表</InfoType>
+<Serial/>
+<InfoKind>警報級の可能性（明日まで）</InfoKind>
+<InfoKindVersion>1.5_0</InfoKindVersion>
+<Headline>
+<Text/>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/meteorology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+<MeteorologicalInfos type="区域予報">
+<TimeSeriesInfo>
+<TimeDefines>
+<TimeDefine timeId="1">
+<DateTime>2025-10-28T18:00:00+09:00</DateTime>
+<Duration>PT6H</Duration>
+<Name>２８日１８時から２４時</Name>
+</TimeDefine>
+<TimeDefine timeId="2">
+<DateTime>2025-10-29T00:00:00+09:00</DateTime>
+<Duration>PT6H</Duration>
+<Name>２９日００時から０６時</Name>
+</TimeDefine>
+<TimeDefine timeId="3">
+<DateTime>2025-10-29T06:00:00+09:00</DateTime>
+<Duration>PT6H</Duration>
+<Name>２９日０６時から１２時</Name>
+</TimeDefine>
+<TimeDefine timeId="4">
+<DateTime>2025-10-29T12:00:00+09:00</DateTime>
+<Duration>PT6H</Duration>
+<Name>２９日１２時から１８時</Name>
+</TimeDefine>
+<TimeDefine timeId="5">
+<DateTime>2025-10-29T18:00:00+09:00</DateTime>
+<Duration>PT6H</Duration>
+<Name>２９日１８時から２４時</Name>
+</TimeDefine>
+<TimeDefine timeId="6">
+<DateTime>2025-10-30T00:00:00+09:00</DateTime>
+<Duration>PT12H</Duration>
+<Name>３０日００時から１２時</Name>
+</TimeDefine>
+<TimeDefine timeId="7">
+<DateTime>2025-10-30T12:00:00+09:00</DateTime>
+<Duration>PT12H</Duration>
+<Name>３０日１２時から２４時</Name>
+</TimeDefine>
+</TimeDefines>
+<Item>
+<Kind>
+<Property>
+<Type>大雨の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="大雨の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>津軽では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>土砂災害の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="土砂災害の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>津軽では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>雪の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="雪の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>津軽では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>風（風雪）の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="風（風雪）の警報級の可能性">中</jmx_eb:PossibilityRankOfWarning>
+</PossibilityRankOfWarningPart>
+<Text>津軽では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="波の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>津軽では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>潮位の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="潮位の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>津軽では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Area>
+<Name>津軽</Name>
+<Code>020010</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>大雨の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="大雨の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>下北では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>土砂災害の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="土砂災害の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>下北では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>雪の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="雪の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>下北では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>風（風雪）の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="風（風雪）の警報級の可能性">中</jmx_eb:PossibilityRankOfWarning>
+</PossibilityRankOfWarningPart>
+<Text>下北では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="波の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>下北では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>潮位の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="潮位の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>下北では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Area>
+<Name>下北</Name>
+<Code>020020</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Property>
+<Type>大雨の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="大雨の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="大雨の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>三八上北では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>土砂災害の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="土砂災害の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="土砂災害の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>三八上北では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>雪の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="雪の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="雪の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>三八上北では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>風（風雪）の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="風（風雪）の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="風（風雪）の警報級の可能性">中</jmx_eb:PossibilityRankOfWarning>
+</PossibilityRankOfWarningPart>
+<Text>三八上北では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>波の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="波の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="波の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>三八上北では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Kind>
+<Property>
+<Type>潮位の警報級の可能性</Type>
+<PossibilityRankOfWarningPart>
+<jmx_eb:PossibilityRankOfWarning refID="1" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="2" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="3" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="4" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="5" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="6" type="潮位の警報級の可能性" condition="値なし"/>
+<jmx_eb:PossibilityRankOfWarning refID="7" type="潮位の警報級の可能性" condition="値なし"/>
+</PossibilityRankOfWarningPart>
+<Text>三八上北では、３０日までの期間内に、暴風（暴風雪）警報を発表する可能性がある。</Text>
+</Property>
+</Kind>
+<Area>
+<Name>三八上北</Name>
+<Code>020030</Code>
+</Area>
+</Item>
+</TimeSeriesInfo>
+</MeteorologicalInfos>
+</Body>
+</Report>

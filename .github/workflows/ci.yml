@@ -45,3 +45,22 @@ jobs:
         run: dotnet run --no-build --project src/TerraSignal.Server -- migrate
       - name: PostgreSQL integration tests
         run: dotnet run --no-build --project tests/TerraSignal.Postgres.IntegrationTests
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run build
+        env:
+          TS_API_BASE: http://127.0.0.1:5080

@@ -16,6 +16,20 @@ public sealed class XmlLimitException(string message) : Exception(message);
 
 public static class SafeXml
 {
+    /// <summary>Parse stored original bytes: transparently handles a gzip payload (bounded), then the safe parser.</summary>
+    public static XDocument ParseStored(byte[] original, XmlLimits? limits = null)
+    {
+        limits ??= XmlLimits.ProvisionalDefaults; var xml = original;
+        if (original.Length > 1 && original[0] == 0x1f && original[1] == 0x8b)
+        {
+            using var gz = new System.IO.Compression.GZipStream(new MemoryStream(original), System.IO.Compression.CompressionMode.Decompress);
+            using var ms = new MemoryStream(); var buf = new byte[81920]; int n;
+            while ((n = gz.Read(buf, 0, buf.Length)) > 0) { ms.Write(buf, 0, n); if (ms.Length > limits.MaxBytes) throw new XmlLimitException($"decompressed size exceeds {limits.MaxBytes}"); }
+            xml = ms.ToArray();
+        }
+        return Parse(xml, limits);
+    }
+
     /// <summary>DTD prohibited, no resolver (no network/file access), entity expansion disabled, size/depth/node bounds enforced.</summary>
     public static XDocument Parse(ReadOnlyMemory<byte> data, XmlLimits? limits = null)
     {

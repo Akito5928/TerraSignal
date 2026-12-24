@@ -1,0 +1,1081 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx_add="http://xml.kishou.go.jp/jmaxml1/addition1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/">
+<Control>
+<Title>気象警報・注意報時系列情報（Ｒ０６）</Title>
+<DateTime>2025-10-28T13:50:00Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>南大東島地方気象台</EditorialOffice>
+<PublishingOffice>南大東島地方気象台</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>大東島地方警戒・注意事項時系列情報</Title>
+<ReportDateTime>2025-10-28T23:00:00+09:00</ReportDateTime>
+<TargetDateTime>2025-10-29T00:00:00+09:00</TargetDateTime>
+<EventID/>
+<InfoType>発表</InfoType>
+<Serial/>
+<InfoKind>気象警報・注意報時系列</InfoKind>
+<InfoKindVersion>1.5_0</InfoKindVersion>
+<Headline>
+<Text/>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/meteorology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+<MeteorologicalInfos type="量的予想時系列（市町村等）">
+<TimeSeriesInfo>
+<TimeDefines>
+<TimeDefine timeId="1">
+<DateTime>2025-10-29T00:00:00+09:00</DateTime>
+<Duration>PT3H</Duration>
+<Name>２９日未明</Name>
+</TimeDefine>
+<TimeDefine timeId="2">
+<DateTime>2025-10-29T03:00:00+09:00</DateTime>
+<Duration>PT3H</Duration>
+<Name>２９日明け方</Name>
+</TimeDefine>
+<TimeDefine timeId="3">
+<DateTime>2025-10-29T06:00:00+09:00</DateTime>
+<Duration>PT3H</Duration>
+<Name>２９日朝</Name>
+</TimeDefine>
+<TimeDefine timeId="4">
+<DateTime>2025-10-29T09:00:00+09:00</DateTime>
+<Duration>PT3H</Duration>
+<Name>２９日昼前</Name>
+</TimeDefine>
+<TimeDefine timeId="5">
+<DateTime>2025-10-29T12:00:00+09:00</DateTime>
+<Duration>PT3H</Duration>
+<Name>２９日昼過ぎ</Name>
+</TimeDefine>
+<TimeDefine timeId="6">
+<DateTime>2025-10-29T15:00:00+09:00</DateTime>
+<Duration>PT3H</Duration>
+<Name>２９日夕方</Name>
+</TimeDefine>
+<TimeDefine timeId="7">
+<DateTime>2025-10-29T18:00:00+09:00</DateTime>
+<Duration>PT3H</Duration>
+<Name>２９日夜のはじめ頃</Name>
+</TimeDefine>
+<TimeDefine timeId="8">
+<DateTime>2025-10-29T21:00:00+09:00</DateTime>
+<Duration>PT3H</Duration>
+<Name>２９日夜遅く</Name>
+</TimeDefine>
+</TimeDefines>
+<Item>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>大雨浸水危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="大雨浸水危険度" refID="1">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="2">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="3">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="4">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="5">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="6">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="7">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="8">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>雨</Type>
+<PrecipitationPart>
+<Base>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="1" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="2" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="3" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="4" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="5" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="6" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="7" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="8" description="８０ミリ">80</jmx_eb:Precipitation>
+</Base>
+</PrecipitationPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>風危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="風危険度" refID="1">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="2">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="3">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="4">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="5">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="6">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="7">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="8">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>風</Type>
+<WindDirectionPart>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="1" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="2" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="3" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="4" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="5" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="6" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="7" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="8" description="北の風">北</jmx_eb:WindDirection>
+</Base>
+</WindDirectionPart>
+<WindSpeedPart>
+<Base>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="1" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="2" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="3" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="4" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="5" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="6" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="7" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="8" description="２５メートル">25</jmx_eb:WindSpeed>
+</Base>
+</WindSpeedPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>波危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="波危険度" refID="1">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="2">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="3">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="4">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="5">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="6">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="7">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="8">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="1" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="2" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="3" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="4" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="5" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="6" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="7" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="8" description="８メートル">8</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>高潮危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="高潮危険度" refID="1">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="2">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="3">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="4">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="5">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="6">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="7">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="8">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>高潮</Type>
+<TidalLevelPart>
+<Base>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="1" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="2" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="3" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="4" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="5" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="6" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="7" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="8" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+</Base>
+</TidalLevelPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>雷危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="雷危険度" refID="1">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="2">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="3">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="4">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="5">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="6">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="7">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="8">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>濃霧危険度</Type>
+<SignificancyPart>
+<Base>
+<Local>
+<AreaName>陸上</AreaName>
+<Significancy type="濃霧危険度" refID="1">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="2">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="3">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="4">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="5">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="6">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="7">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="8">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+</Local>
+<Local>
+<AreaName>海上</AreaName>
+<Significancy type="濃霧危険度" refID="1">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="2">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="3">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="4">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="5">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="6">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="7">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="8">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+</Local>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Area>
+<Name>南大東村</Name>
+<Code>4735700</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>大雨浸水危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="大雨浸水危険度" refID="1">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="2">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="3">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="4">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="5">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="6">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="7">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="大雨浸水危険度" refID="8">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>雨</Type>
+<PrecipitationPart>
+<Base>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="1" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="2" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="3" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="4" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="5" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="6" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="7" description="８０ミリ">80</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="１時間最大雨量" unit="mm" refID="8" description="８０ミリ">80</jmx_eb:Precipitation>
+</Base>
+</PrecipitationPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>風危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="風危険度" refID="1">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="2">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="3">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="4">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="5">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="6">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="7">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="風危険度" refID="8">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>風</Type>
+<WindDirectionPart>
+<Base>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="1" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="2" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="3" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="4" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="5" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="6" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="7" description="北の風">北</jmx_eb:WindDirection>
+<jmx_eb:WindDirection type="風向" unit="８方位漢字" refID="8" description="北の風">北</jmx_eb:WindDirection>
+</Base>
+</WindDirectionPart>
+<WindSpeedPart>
+<Base>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="1" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="2" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="3" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="4" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="5" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="6" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="7" description="２５メートル">25</jmx_eb:WindSpeed>
+<jmx_eb:WindSpeed type="最大風速" unit="m/s" refID="8" description="２５メートル">25</jmx_eb:WindSpeed>
+</Base>
+</WindSpeedPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>波危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="波危険度" refID="1">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="2">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="3">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="4">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="5">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="6">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="7">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+<Significancy type="波危険度" refID="8">
+<Name>警報級</Name>
+<Code>30</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>波</Type>
+<WaveHeightPart>
+<Base>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="1" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="2" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="3" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="4" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="5" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="6" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="7" description="８メートル">8</jmx_eb:WaveHeight>
+<jmx_eb:WaveHeight type="波高" unit="m" refID="8" description="８メートル">8</jmx_eb:WaveHeight>
+</Base>
+</WaveHeightPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>高潮危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="高潮危険度" refID="1">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="2">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="3">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="4">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="5">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="6">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="7">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+<Significancy type="高潮危険度" refID="8">
+<Name>警戒レベル５相当</Name>
+<Code>51</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>高潮</Type>
+<TidalLevelPart>
+<Base>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="1" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="2" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="3" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="4" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="5" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="6" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="7" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+<jmx_eb:TidalLevel type="潮位" unit="m" refID="8" description="標高　５．０メートルの高さ">5.0</jmx_eb:TidalLevel>
+</Base>
+</TidalLevelPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>雷危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="雷危険度" refID="1">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="2">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="3">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="4">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="5">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="6">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="7">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="雷危険度" refID="8">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>濃霧危険度</Type>
+<SignificancyPart>
+<Base>
+<Local>
+<AreaName>陸上</AreaName>
+<Significancy type="濃霧危険度" refID="1">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="2">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="3">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="4">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="5">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="6">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="7">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="8">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+</Local>
+<Local>
+<AreaName>海上</AreaName>
+<Significancy type="濃霧危険度" refID="1">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="2">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="3">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="4">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="5">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="6">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="7">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="濃霧危険度" refID="8">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+</Local>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Area>
+<Name>北大東村</Name>
+<Code>4735800</Code>
+</Area>
+</Item>
+</TimeSeriesInfo>
+<TimeSeriesInfo>
+<TimeDefines>
+<TimeDefine timeId="1">
+<DateTime>2025-10-29T00:00:00+09:00</DateTime>
+<Duration>PT24H</Duration>
+<Name>２９日２４時まで</Name>
+</TimeDefine>
+<TimeDefine timeId="2">
+<DateTime>2025-10-29T00:00:00+09:00</DateTime>
+<Duration>PT24H</Duration>
+<Name>２９日</Name>
+</TimeDefine>
+</TimeDefines>
+<Item>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>雨</Type>
+<PrecipitationPart>
+<Base>
+<jmx_eb:Precipitation type="２４時間最大雨量" unit="mm" refID="1" description="１５０ミリ">150</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="２４時間最大雨量" unit="mm" refID="2" description="１５０ミリ">150</jmx_eb:Precipitation>
+</Base>
+</PrecipitationPart>
+</Property>
+</Kind>
+<Area>
+<Name>南大東村</Name>
+<Code>4735700</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>雨</Type>
+<PrecipitationPart>
+<Base>
+<jmx_eb:Precipitation type="２４時間最大雨量" unit="mm" refID="1" description="１５０ミリ">150</jmx_eb:Precipitation>
+<jmx_eb:Precipitation type="２４時間最大雨量" unit="mm" refID="2" description="１５０ミリ">150</jmx_eb:Precipitation>
+</Base>
+</PrecipitationPart>
+</Property>
+</Kind>
+<Area>
+<Name>北大東村</Name>
+<Code>4735800</Code>
+</Area>
+</Item>
+</TimeSeriesInfo>
+<TimeSeriesInfo>
+<TimeDefines>
+<TimeDefine timeId="1">
+<DateTime>2025-10-29T00:00:00+09:00</DateTime>
+<Duration>PT24H</Duration>
+<Name>２９日</Name>
+</TimeDefine>
+<TimeDefine timeId="2">
+<DateTime>2025-10-30T00:00:00+09:00</DateTime>
+<Duration>PT24H</Duration>
+<Name>３０日</Name>
+</TimeDefine>
+</TimeDefines>
+<Item>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>乾燥危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="乾燥危険度" refID="1">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="乾燥危険度" refID="2">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>乾燥</Type>
+<HumidityPart>
+<Base>
+<jmx_eb:Humidity type="実効湿度" unit="%" refID="1" description="６０パーセント">60</jmx_eb:Humidity>
+<jmx_eb:Humidity type="実効湿度" unit="%" refID="2" description="６０パーセント">60</jmx_eb:Humidity>
+</Base>
+</HumidityPart>
+<HumidityPart>
+<Base>
+<jmx_eb:Humidity type="最小湿度" unit="%" refID="1" description="４０パーセント">40</jmx_eb:Humidity>
+<jmx_eb:Humidity type="最小湿度" unit="%" refID="2" description="４０パーセント">40</jmx_eb:Humidity>
+</Base>
+</HumidityPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>低温危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="低温危険度" refID="1">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="低温危険度" refID="2">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>霜危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="霜危険度" refID="1">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="霜危険度" refID="2">
+<Name>値なし</Name>
+<Code>00</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Area>
+<Name>南大東村</Name>
+<Code>4735700</Code>
+</Area>
+</Item>
+<Item>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>乾燥危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="乾燥危険度" refID="1">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="乾燥危険度" refID="2">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>乾燥</Type>
+<HumidityPart>
+<Base>
+<jmx_eb:Humidity type="実効湿度" unit="%" refID="1" description="６０パーセント">60</jmx_eb:Humidity>
+<jmx_eb:Humidity type="実効湿度" unit="%" refID="2" description="６０パーセント">60</jmx_eb:Humidity>
+</Base>
+</HumidityPart>
+<HumidityPart>
+<Base>
+<jmx_eb:Humidity type="最小湿度" unit="%" refID="1" description="４０パーセント">40</jmx_eb:Humidity>
+<jmx_eb:Humidity type="最小湿度" unit="%" refID="2" description="４０パーセント">40</jmx_eb:Humidity>
+</Base>
+</HumidityPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>低温危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="低温危険度" refID="1">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="低温危険度" refID="2">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Kind>
+<Status>発表</Status>
+<DateTime type="発表時刻">2025-10-28T23:00:00+09:00</DateTime>
+<Property>
+<Type>霜危険度</Type>
+<SignificancyPart>
+<Base>
+<Significancy type="霜危険度" refID="1">
+<Name>注意報級</Name>
+<Code>20</Code>
+</Significancy>
+<Significancy type="霜危険度" refID="2">
+<Name>値なし</Name>
+<Code>00</Code>
+</Significancy>
+</Base>
+</SignificancyPart>
+</Property>
+</Kind>
+<Area>
+<Name>北大東村</Name>
+<Code>4735800</Code>
+</Area>
+</Item>
+</TimeSeriesInfo>
+</MeteorologicalInfos>
+</Body>
+</Report>

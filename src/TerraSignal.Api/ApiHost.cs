@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using TerraSignal.Core.Archive;
+using TerraSignal.Core.Bodies;
 using TerraSignal.Core.Budget;
 using TerraSignal.Core.Catalog;
 using TerraSignal.Core.Jma;
@@ -29,7 +30,7 @@ public sealed record ApiOptions
 }
 
 public sealed record ApiDependencies(IDocumentStore Documents, IRawArchive Archive, IPollStateStore Polls, ProductCatalog Catalog,
-    IKillSwitch Kill, DownloadBudget? Budget = null, Func<DateTimeOffset>? Clock = null);
+    IKillSwitch Kill, DownloadBudget? Budget = null, Func<DateTimeOffset>? Clock = null, BodyParserRegistry? Bodies = null);
 
 public static class ApiHost
 {
@@ -121,7 +122,7 @@ public static class ApiHost
         {
             if (!IsSha(sha256)) return Problem(ctx, 400, "Bad Request", "sha256 must be 64 hex characters");
             var r = d.Documents.Get(sha256.ToLowerInvariant());
-            return r is null ? Problem(ctx, 404, "Not Found", "no such document") : Results.Json(Envelope(ctx, opt, d, clock(), DetailDto(r), null), Json);
+            return r is null ? Problem(ctx, 404, "Not Found", "no such document") : Results.Json(Envelope(ctx, opt, d, clock(), DetailDto(r, d), null), Json);
         });
 
         api.MapGet("/documents/{sha256}/raw", (HttpContext ctx, string sha256) =>
@@ -194,13 +195,23 @@ public static class ApiHost
 
     private static object? Time(SourceTime? t) => t is null ? null : new { raw = t.Raw, utc = t.Utc, precision = t.Precision };
 
-    private static object DetailDto(DocumentRecord r)
+    private static object DetailDto(DocumentRecord r, ApiDependencies d)
     {
+        string? payloadJson = r.PayloadJson; var diags = r.PayloadDiagnostics ?? [];
+        if (payloadJson is null && r.Flags.HasFlag(IngestFlags.PayloadOmitted))
+        {
+            var pid = d.Catalog.Formats.FirstOrDefault(f => f.Id == r.FormatId)?.BodyParserId; var raw = d.Archive.Get(r.Sha256);
+            if (pid is not null && raw is not null)
+            {
+                var reg = d.Bodies ?? BodyParserRegistry.Default();
+                if (reg.Has(pid)) { var br = reg.Parse(pid, TerraSignal.Core.Xml.SafeXml.ParseStored(raw)); payloadJson = br.PayloadJson; diags = br.Diagnostics; }
+            }
+        }
         var dict = System.Text.Json.JsonSerializer.SerializeToElement(Dto(r), Json);
         var o = new Dictionary<string, object?>();
         foreach (var p in dict.EnumerateObject()) o[p.Name] = p.Value;
-        o["payload"] = r.PayloadJson is null ? null : System.Text.Json.JsonDocument.Parse(r.PayloadJson).RootElement.Clone();
-        o["payload_diagnostics"] = r.PayloadDiagnostics ?? [];
+        o["payload"] = payloadJson is null ? null : System.Text.Json.JsonDocument.Parse(payloadJson).RootElement.Clone();
+        o["payload_diagnostics"] = diags; o["payload_regenerated_on_demand"] = r.PayloadJson is null && payloadJson is not null;
         return o;
     }
 
@@ -220,7 +231,7 @@ public static class ApiHost
                 target_dt_dubious = h.TargetDtDubious, target_duration = h.TargetDuration, valid_datetime = Time(h.ValidDateTime),
             },
             series = r.SeriesId is null ? null : new { id = r.SeriesId, confidence = r.SeriesConfidence, state = r.SeriesState, derived = true },
-            live = new { eligible = r.LiveEligible, may_notify = r.MayNotify }, has_payload = r.PayloadJson is not null,
+            live = new { eligible = r.LiveEligible, may_notify = r.MayNotify }, has_payload = r.PayloadJson is not null || r.Flags.HasFlag(IngestFlags.PayloadOmitted),
             flags = r.Flags.ToString().Split(", ", StringSplitOptions.RemoveEmptyEntries).Where(f => f != "None").ToArray(),
         };
     }

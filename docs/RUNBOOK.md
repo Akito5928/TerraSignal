@@ -31,3 +31,13 @@ Two processes share one PostgreSQL database and one raw-archive directory.
 
 ## What is deliberately provisional
 Polling intervals (2 min / 1 h), XML size/depth limits, rate limit (120/min per IP), freshness window (10 min): placeholders until the Phase 0 live probe and owner decisions (U-02, U-03, U-09, D-O4).
+
+## Web UI (`web/`)
+`cd web && npm ci && npm run build && npm start` (Node 22). Server-rendered; it talks only to the API.
+| Variable | Meaning |
+|---|---|
+| `TS_API_BASE` | API base URL used by the web server (default `http://127.0.0.1:5080`) |
+| `TS_PUBLIC_API_BASE` | API base URL shown in browser-visible download links (default = `TS_API_BASE`) |
+
+Local preview without PostgreSQL or JMA: `dotnet run --project tools/TerraSignal.DevServer -- <folder-with-xml> --urls http://127.0.0.1:5080 [--stale|--unknown]`
+(loads the XML files through the real ingest pipeline into memory and serves the real API; `--stale` / `--unknown` show the degraded-source banners).

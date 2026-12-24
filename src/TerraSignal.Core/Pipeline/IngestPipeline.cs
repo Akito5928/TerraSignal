@@ -18,7 +18,7 @@ public sealed record PipelineResult(DocumentRecord Record, DedupClass Dedup, boo
 /// Single writer: calls are serialized.
 /// </summary>
 public sealed class IngestPipeline(IRawArchive archive, ObservationLog? log, IDocumentStore store, ProductCatalog catalog,
-    SeriesEngine series, XmlLimits? limits = null, BodyParserRegistry? bodies = null)
+    SeriesEngine series, XmlLimits? limits = null, BodyParserRegistry? bodies = null, long maxStoredPayloadBytes = 1L << 20)
 {
     private readonly object _gate = new();
     private readonly XmlLimits _limits = limits ?? XmlLimits.ProvisionalDefaults;
@@ -70,16 +70,21 @@ public sealed class IngestPipeline(IRawArchive archive, ObservationLog? log, IDo
             var h = hr.Header;
             var route = catalog.Resolve(h);
             var outcome = series.Ingest(sha, h, route.Format);
-            string? payload = null; IReadOnlyList<string>? pdiag = null; var status = ParseStatus.Success; string? perr = null;
+            bool omitted = false; string? payload = null; IReadOnlyList<string>? pdiag = null; var status = ParseStatus.Success; string? perr = null;
             if (route.Format?.BodyParserId is { } pid && _bodies.Has(pid))
             {
-                try { var br = _bodies.Parse(pid, parsed); payload = br.PayloadJson; pdiag = br.Diagnostics; }
+                try
+                {
+                    var br = _bodies.Parse(pid, parsed); payload = br.PayloadJson; pdiag = br.Diagnostics;
+                    // large payloads are not stored: the raw original is immutable and parsing is deterministic, so the API regenerates them on request
+                    if (System.Text.Encoding.UTF8.GetByteCount(payload) > maxStoredPayloadBytes) { payload = null; omitted = true; }
+                }
                 catch (Exception e) when (e is FormatException or InvalidOperationException or NullReferenceException or ArgumentException)
                 { status = ParseStatus.BodyParseFailed; perr = "body: " + e.Message; }
             }
             var elig = LiveEligibility.Evaluate(h, route, parseComplete: status == ParseStatus.Success, outcome.Confidence);
             return new(sha, d.Bytes.LongLength, d.RetrievedAtUtc, d.Url, d.Feed, status, route.Outcome, route.Format?.Id, h,
-                outcome.SeriesId, outcome.Confidence, outcome.State, outcome.Flags, elig.ShowLive, elig.MayNotify, perr, 0, payload, pdiag);
+                outcome.SeriesId, outcome.Confidence, outcome.State, omitted ? outcome.Flags | IngestFlags.PayloadOmitted : outcome.Flags, elig.ShowLive, elig.MayNotify, perr, 0, payload, pdiag);
         }
         catch (XmlLimitException e) { return Fail(ParseStatus.ResourceLimitExceeded, e.Message); }
         catch (InvalidDataException e) { return Fail(ParseStatus.ParseFailed, "gzip: " + e.Message); }

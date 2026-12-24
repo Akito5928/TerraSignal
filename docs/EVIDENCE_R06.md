@@ -12,3 +12,13 @@
 | Observed in samples (not an exhaustive domain): only Kind/Status 発表 and 発表警報・注意報はなし; no 解除 sample exists, so release handling rests on the document and a synthetic test | sample scan |
 
 Not modelled yet: Addition/Property quantity semantics beyond the preserved raw XML, LastKind semantics beyond name/code, aggregated-report messages (集約通報, VPWS50).
+
+## Time series (VPWP50) and early caution (VPFD61)
+| Fact used in code | Source |
+|---|---|
+| "Previous message" for 気象警報・注意報時系列情報（Ｒ０６）= same Title + Status + EditorialOffice, ordered by ReportDateTime | 解説資料 "気象警報・注意報時系列情報（Ｒ０６）", terminology section |
+| 修正発表 is transmitted as InfoType 発表 with an updated ReportDateTime (TargetDateTime unchanged); InfoType is 発表 or 訂正; EventID and Serial are always empty tags | same, §2-2..2-6 |
+| TimeDefine (timeId, DateTime, Duration, Name); values refer to timeId through refID | same, §3-1-1-1 |
+| 早期注意情報（明後日まで）: InfoKind 警報級の可能性（明日まで）, InfoKindVersion 1.5_0; legacy 警報級の可能性（明日まで）1.2_0 keeps its structure but no longer carries values; InfoType may be 発表, 訂正 or 遅延; EventID/Serial/Headline empty | 解説資料 "警報級の可能性（明日まで）／早期注意情報（明後日まで）" |
+| No "previous message" definition exists for VPFD61, so the general FAQ rule (Title + EditorialOffice + Status, latest DateTime) is used | same (absence) + JMA FAQ |
+| Value domains seen: Parts (8 + PossibilityRankOfWarningPart), Duration PT3H/PT6H/PT12H/PT18H/PT24H, ranks 高/中/なし, condition 値なし | 400 official samples of 2025-12-17 |

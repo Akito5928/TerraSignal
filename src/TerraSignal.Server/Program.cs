@@ -24,7 +24,7 @@ switch (cmd)
         Console.WriteLine($"{PostgresCatalog.Import(ds, ProductCatalog.FromAuditJson(File.ReadAllText(args[1])))} formats inserted (all disabled until enabled explicitly)"); return 0;
     case "seed-known-formats":
     {
-        var seed = new ProductCatalog(); foreach (var f in WarningR06.KnownFormats()) seed.Add(f);
+        var seed = new ProductCatalog(); foreach (var f in KnownFormats.All()) seed.Add(f);
         Console.WriteLine($"{PostgresCatalog.Import(ds, seed)} verified formats inserted (disabled until enabled explicitly)"); return 0;
     }
     case "enable-format" when args.Length == 2:

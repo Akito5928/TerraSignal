@@ -23,6 +23,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TerraSignal.Worker", "src\T
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TerraSignal.Postgres.IntegrationTests", "tests\TerraSignal.Postgres.IntegrationTests\TerraSignal.Postgres.IntegrationTests.csproj", "{56ED2948-7264-48DF-93C8-C39D56DCF76E}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{A906BBA5-DDB4-4D7C-B493-DE123CF64AC3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TerraSignal.DevServer", "tools\TerraSignal.DevServer\TerraSignal.DevServer.csproj", "{6C875678-AB74-4D70-80FE-55874893E3C0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -64,6 +68,10 @@ Global
 		{56ED2948-7264-48DF-93C8-C39D56DCF76E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{56ED2948-7264-48DF-93C8-C39D56DCF76E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{56ED2948-7264-48DF-93C8-C39D56DCF76E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C875678-AB74-4D70-80FE-55874893E3C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C875678-AB74-4D70-80FE-55874893E3C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C875678-AB74-4D70-80FE-55874893E3C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C875678-AB74-4D70-80FE-55874893E3C0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{26CE822E-5125-4048-BDC1-705C385FD071} = {3ABE5D72-6930-420E-8DFD-C4F67E1B03A6}
@@ -74,5 +82,6 @@ Global
 		{E4761013-5B81-4114-9E37-F9BE97199017} = {3ABE5D72-6930-420E-8DFD-C4F67E1B03A6}
 		{86794859-BA45-4F0F-A4FA-2108E7CCAF47} = {3ABE5D72-6930-420E-8DFD-C4F67E1B03A6}
 		{56ED2948-7264-48DF-93C8-C39D56DCF76E} = {C598F526-D9CD-44CB-9687-1794104AB64B}
+		{6C875678-AB74-4D70-80FE-55874893E3C0} = {A906BBA5-DDB4-4D7C-B493-DE123CF64AC3}
 	EndGlobalSection
 EndGlobal

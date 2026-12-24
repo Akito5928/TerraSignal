@@ -14,7 +14,7 @@ public enum LinkResolution { NotApplicable, Resolved, Unresolved }
 public enum IngestFlags
 {
     None = 0, OrderingAmbiguous = 1, NonNormalStatus = 2, UnknownStatus = 4, UnknownInfoType = 8,
-    SeriesMerged = 16, EventIdListMultiple = 32, MissingControlDateTime = 64, OutOfOrderArrival = 128,
+    SeriesMerged = 16, EventIdListMultiple = 32, MissingControlDateTime = 64, OutOfOrderArrival = 128, PayloadOmitted = 256,
 }
 
 public sealed record IngestOutcome(string SeriesId, RuleConfidence Confidence, InfoTypeNormalized InfoType, SeriesState State,
